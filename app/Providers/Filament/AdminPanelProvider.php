@@ -6,6 +6,7 @@ use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
 use Filament\Http\Middleware\DispatchServingFilamentEvent;
+use Filament\Navigation\NavigationItem;
 use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
@@ -31,6 +32,12 @@ class AdminPanelProvider extends PanelProvider
             ->colors([
                 'primary' => '#F2A900',
                 'gray' => Color::Slate,
+            ])
+            ->navigationItems([
+                NavigationItem::make('Buka Kasir')
+                    ->url('/kasir')
+                    ->icon('heroicon-o-shopping-cart')
+                    ->sort(-1),
             ])
             ->navigationGroups(['Master Data'])
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\Filament\Resources')
