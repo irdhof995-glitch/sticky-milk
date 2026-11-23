@@ -48,7 +48,7 @@ Seeder mengisi 5 rasa dengan 3 ukuran, penjualan 14 hari terakhir, dan pengeluar
 
 | Email | Kata sandi |
 |---|---|
-| ayamracer999@gmail.com | 12345678 |
+| pemilik@stickymilk.test | password |
 
 Akun ini hanya untuk pengembangan. Ganti kata sandinya bila aplikasi dipakai sungguhan.
 
