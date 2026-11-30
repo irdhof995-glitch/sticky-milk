@@ -26,64 +26,42 @@
 
     <main class="mx-auto grid max-w-5xl gap-8 px-4 lg:grid-cols-[1fr_22rem]">
         <div class="space-y-8">
-            <section aria-labelledby="judul-rasa">
-                <h2 id="judul-rasa" class="mb-3 font-display text-xl font-bold">Rasa</h2>
+            <section aria-labelledby="judul-menu">
+                <h2 id="judul-menu" class="mb-1 font-display text-xl font-bold">Pilih menu</h2>
+                <p class="mb-3 text-sm text-tinta/70">
+                    Pilih rasa dan ukuran untuk langsung menambah satu cup.
+                </p>
 
                 <p x-show="menu.length === 0" class="rounded-2xl bg-white p-4">
                     Belum ada produk. Tambahkan lewat menu Produk di halaman admin.
                 </p>
 
-                <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
-                    <template x-for="(varian, indeks) in menu" :key="varian.nama">
-                        <button
-                            type="button"
-                            x-on:click="pilihVarian(indeks)"
-                            :aria-pressed="varianAktif === indeks"
-                            class="min-h-24 rounded-2xl p-4 text-left font-display text-xl font-bold leading-tight focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-tinta motion-safe:transition-shadow"
-                            :class="varianAktif === indeks ? 'ring-4 ring-tinta' : ''"
-                            :style="`background:${varian.warna}`"
-                        >
-                            <span x-text="varian.nama"></span>
-                        </button>
-                    </template>
-                </div>
-            </section>
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <template x-for="varian in menu" :key="varian.nama">
+                        <article class="rounded-2xl p-3 sm:p-4" :style="`background:${varian.warna}`">
+                            <h3 class="font-display text-lg font-bold" x-text="varian.nama"></h3>
 
-            <section aria-labelledby="judul-ukuran">
-                <h2 id="judul-ukuran" class="mb-3 font-display text-xl font-bold">Ukuran</h2>
-
-                <p x-show="varianAktif === null" class="text-tinta/70">
-                    Pilih rasa dulu, lalu ketuk ukuran cup untuk menambah satu.
-                </p>
-
-                <div x-show="varianAktif !== null" x-cloak class="grid grid-cols-3 gap-3">
-                    <template x-for="produk in (menu[varianAktif] ? menu[varianAktif].ukuran : [])" :key="produk.id">
-                        <button
-                            type="button"
-                            x-on:click="tambah(produk, menu[varianAktif])"
-                            class="relative flex min-h-44 flex-col items-center justify-end gap-2 rounded-2xl bg-white p-3 focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-tinta active:bg-tinta/5"
-                        >
-                            <span
-                                x-show="jumlahDi(produk.id) > 0"
-                                x-text="jumlahDi(produk.id)"
-                                class="absolute top-2 right-2 grid h-7 min-w-7 place-items-center rounded-full bg-tinta px-2 text-sm font-bold text-white tabular-nums"
-                            ></span>
-
-                            <svg
-                                viewBox="0 0 60 92"
-                                aria-hidden="true"
-                                class="w-auto"
-                                :class="produk.ukuran === 'Small' ? 'h-14' : (produk.ukuran === 'Medium' ? 'h-20' : 'h-28')"
-                            >
-                                <path d="M36 12 L42 2" stroke="#10233a" stroke-width="4" stroke-linecap="round" fill="none"/>
-                                <rect x="6" y="10" width="48" height="8" rx="3" fill="#10233a"/>
-                                <path d="M10 18 H50 L45.5 84 Q45 89 40 89 H20 Q15 89 14.5 84 Z"
-                                      :fill="menu[varianAktif].warna" stroke="#10233a" stroke-width="3" stroke-linejoin="round"/>
-                            </svg>
-
-                            <span class="font-display text-lg font-bold" x-text="produk.ukuran"></span>
-                            <span class="text-sm tabular-nums" x-text="rupiah(produk.harga)"></span>
-                        </button>
+                            <div class="mt-3 grid grid-cols-3 gap-2">
+                                <template x-for="produk in varian.ukuran" :key="produk.id">
+                                    <button
+                                        type="button"
+                                        x-on:click="tambah(produk, varian)"
+                                        :aria-label="varian.nama + ' ' + produk.ukuran + ', ' + rupiah(produk.harga)"
+                                        :aria-pressed="jumlahDi(produk.id) > 0"
+                                        class="relative flex min-h-20 flex-col items-center justify-center gap-1 rounded-xl bg-white/90 p-2 text-center focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-tinta active:bg-white/70"
+                                        :class="jumlahDi(produk.id) > 0 ? 'ring-2 ring-tinta' : ''"
+                                    >
+                                        <span
+                                            x-show="jumlahDi(produk.id) > 0"
+                                            x-text="jumlahDi(produk.id)"
+                                            class="absolute top-1 right-1 grid h-5 min-w-5 place-items-center rounded-full bg-tinta px-1 text-[10px] font-bold text-white tabular-nums"
+                                        ></span>
+                                        <span class="font-display text-sm font-bold" x-text="produk.ukuran"></span>
+                                        <span class="text-xs tabular-nums" x-text="rupiah(produk.harga)"></span>
+                                    </button>
+                                </template>
+                            </div>
+                        </article>
                     </template>
                 </div>
             </section>
@@ -94,7 +72,7 @@
 
             <div class="rounded-2xl bg-white p-4">
                 <p x-show="daftar.length === 0" class="text-tinta/70">
-                    Belum ada pesanan. Pilih rasa, lalu ukuran cup.
+                    Belum ada pesanan. Pilih rasa dan ukuran untuk mulai.
                 </p>
 
                 <ul x-show="daftar.length > 0" x-cloak class="divide-y divide-dashed divide-tinta/30">

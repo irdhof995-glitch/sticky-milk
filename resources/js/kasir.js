@@ -3,7 +3,6 @@ export default function kasir(menu, hariIni, urlSimpan) {
         menu,
         hariIni,
         urlSimpan,
-        varianAktif: null,
         keranjang: {},
         memproses: false,
         galat: '',
@@ -23,10 +22,6 @@ export default function kasir(menu, hariIni, urlSimpan) {
 
         rupiah(angka) {
             return 'Rp ' + new Intl.NumberFormat('id-ID').format(angka);
-        },
-
-        pilihVarian(indeks) {
-            this.varianAktif = this.varianAktif === indeks ? null : indeks;
         },
 
         jumlahDi(idProduk) {
@@ -112,7 +107,6 @@ export default function kasir(menu, hariIni, urlSimpan) {
 
         pesananBaru() {
             this.nota = null;
-            this.varianAktif = null;
         },
     };
 }
