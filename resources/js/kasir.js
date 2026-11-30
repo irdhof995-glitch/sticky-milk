@@ -20,6 +20,17 @@ export default function kasir(menu, hariIni, urlSimpan) {
             return this.daftar.reduce((n, item) => n + item.qty * item.harga, 0);
         },
 
+        daftarUkuran() {
+            const urutan = { Small: 1, Medium: 2, Jumbo: 3 };
+
+            return [...new Set(this.menu.flatMap((varian) => varian.ukuran.map((produk) => produk.ukuran)))]
+                .sort((a, b) => (urutan[a] ?? 9) - (urutan[b] ?? 9) || a.localeCompare(b));
+        },
+
+        produkUntuk(varian, ukuran) {
+            return varian.ukuran.find((produk) => produk.ukuran === ukuran);
+        },
+
         rupiah(angka) {
             return 'Rp ' + new Intl.NumberFormat('id-ID').format(angka);
         },

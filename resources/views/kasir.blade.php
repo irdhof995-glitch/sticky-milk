@@ -24,8 +24,8 @@
         </div>
     </header>
 
-    <main class="mx-auto grid max-w-5xl gap-8 px-4 lg:grid-cols-[1fr_22rem]">
-        <div class="space-y-8">
+    <main class="mx-auto grid max-w-5xl gap-8 px-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
+        <div class="min-w-0 space-y-8">
             <section aria-labelledby="judul-menu">
                 <h2 id="judul-menu" class="mb-1 font-display text-xl font-bold">Pilih menu</h2>
                 <p class="mb-3 text-sm text-tinta/70">
@@ -36,19 +36,19 @@
                     Belum ada produk. Tambahkan lewat menu Produk di halaman admin.
                 </p>
 
-                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div x-show="menu.length > 0" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
                     <template x-for="varian in menu" :key="varian.nama">
-                        <article class="rounded-2xl p-3 sm:p-4" :style="`background:${varian.warna}`">
-                            <h3 class="font-display text-lg font-bold" x-text="varian.nama"></h3>
+                        <article class="min-w-0 rounded-2xl p-2 sm:p-3" :style="`background:${varian.warna}`">
+                            <h3 class="truncate text-center font-display text-sm font-bold sm:text-base" x-text="varian.nama"></h3>
 
-                            <div class="mt-3 grid grid-cols-3 gap-2">
+                            <div class="mt-2 grid gap-2">
                                 <template x-for="produk in varian.ukuran" :key="produk.id">
                                     <button
                                         type="button"
                                         x-on:click="tambah(produk, varian)"
                                         :aria-label="varian.nama + ' ' + produk.ukuran + ', ' + rupiah(produk.harga)"
                                         :aria-pressed="jumlahDi(produk.id) > 0"
-                                        class="relative flex min-h-20 flex-col items-center justify-center gap-1 rounded-xl bg-white/90 p-2 text-center focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-tinta active:bg-white/70"
+                                        class="relative flex min-h-16 w-full flex-col items-center justify-center gap-0.5 rounded-xl bg-white/90 px-1 py-2 text-center focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-tinta active:bg-white/70"
                                         :class="jumlahDi(produk.id) > 0 ? 'ring-2 ring-tinta' : ''"
                                     >
                                         <span
