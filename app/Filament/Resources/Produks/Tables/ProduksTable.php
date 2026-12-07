@@ -5,6 +5,11 @@ namespace App\Filament\Resources\Produks\Tables;
 use App\Models\Produk;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Actions\ViewAction;
+use Filament\Forms\Components\FileUpload;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\TextInput;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Support\Enums\FontWeight;
 use Filament\Tables\Columns\Layout\Split;
 use Filament\Tables\Columns\Layout\Stack;
@@ -18,6 +23,30 @@ class ProduksTable
     {
         return $table
             ->columns([
+                ImageColumn::make('gambar')
+                    ->label('Gambar')
+                    ->disk('public')
+                    ->visibility('public')
+                    ->imageSize(64)
+                    ->square()
+                    ->alt(fn (Produk $record): string => 'Gambar '.$record->nama_lengkap),
+                TextColumn::make('varian_rasa')
+                    ->label('Varian rasa')
+                    ->searchable()
+                    ->sortable(),
+                TextColumn::make('ukuran_cup')
+                    ->label('Ukuran')
+                    ->badge()
+                    ->color(fn (string $state) => match ($state) {
+                        'Small' => 'gray',
+                        'Medium' => 'info',
+                        'Jumbo' => 'primary',
+                        default => 'gray',
+                    })
+                    ->sortable(),
+                TextColumn::make('harga')
+                    ->money('IDR', locale: 'id')
+                    ->sortable(),
                 Split::make([
                     Stack::make([
                         TextColumn::make('varian_rasa')
@@ -59,7 +88,32 @@ class ProduksTable
                     ]),
             ])
             ->defaultSort('varian_rasa')
+            ->recordUrl(null)
+            ->recordAction('view')
             ->recordActions([
+                ViewAction::make()
+                    ->label('Lihat')
+                    ->modalHeading('Detail produk')
+                    ->schema([
+                        FileUpload::make('gambar')
+                            ->label('Gambar produk')
+                            ->image()
+                            ->disk('public')
+                            ->visibility('public'),
+                        TextInput::make('varian_rasa')
+                            ->label('Varian rasa'),
+                        Select::make('ukuran_cup')
+                            ->label('Ukuran cup')
+                            ->options([
+                                'Small' => 'Small',
+                                'Medium' => 'Medium',
+                                'Jumbo' => 'Jumbo',
+                            ]),
+                        TextInput::make('harga')
+                            ->label('Harga')
+                            ->prefix('Rp')
+                            ->formatStateUsing(fn (int|float|string $state): string => number_format((float) $state, 0, ',', '.')),
+                    ]),
                 EditAction::make(),
                 DeleteAction::make()
                     ->hidden(fn (Produk $record) => $record->penjualan()->exists()),

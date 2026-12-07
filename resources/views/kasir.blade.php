@@ -125,6 +125,15 @@
                                             x-text="jumlahDi(produk.id)"
                                             class="absolute top-1 right-1 grid h-5 min-w-5 place-items-center rounded-full bg-tinta px-1 text-[10px] font-bold text-white tabular-nums"
                                         ></span>
+                                        <template x-if="produk.gambar">
+                                            <img
+                                                :src="produk.gambar"
+                                                alt=""
+                                                class="h-12 w-12 rounded-lg object-cover"
+                                                loading="lazy"
+                                                decoding="async"
+                                            >
+                                        </template>
                                         <span class="font-display text-sm font-bold" x-text="produk.ukuran"></span>
                                         <span class="text-xs tabular-nums" x-text="rupiah(produk.harga)"></span>
                                     </button>

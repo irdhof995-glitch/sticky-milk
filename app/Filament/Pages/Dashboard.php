@@ -16,9 +16,9 @@ class Dashboard extends BaseDashboard
 
     protected static ?string $navigationLabel = 'Rekap';
 
-    protected static string | BackedEnum | null $navigationIcon = 'heroicon-o-chart-bar';
+    protected static string|BackedEnum|null $navigationIcon = 'heroicon-o-chart-bar';
 
-    public function getTitle(): string | Htmlable
+    public function getTitle(): string|Htmlable
     {
         return 'Rekap Pendapatan';
     }
@@ -27,7 +27,7 @@ class Dashboard extends BaseDashboard
     {
         return $schema->components([
             Section::make()
-                ->description('Kosongkan tanggal untuk melihat 7 hari terakhir.')
+                ->description('Kosongkan tanggal untuk melihat rekap bulan ini.')
                 ->schema([
                     DatePicker::make('dari')
                         ->label('Dari tanggal')

@@ -9,7 +9,7 @@ class Produk extends Model
 {
     protected $table = 'produk';
 
-    protected $fillable = ['varian_rasa', 'ukuran_cup', 'harga'];
+    protected $fillable = ['varian_rasa', 'ukuran_cup', 'harga', 'gambar'];
 
     public function penjualan(): HasMany
     {

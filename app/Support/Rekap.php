@@ -11,7 +11,7 @@ class Rekap
 {
     /**
      * Rentang tanggal dari filter dashboard.
-     * Bila kosong, dipakai 7 hari terakhir sampai hari ini.
+     * Bila kosong, dipakai awal bulan sampai hari ini.
      */
     public static function rentang(?array $filter): array
     {
@@ -21,7 +21,7 @@ class Rekap
 
         $dari = filled($filter['dari'] ?? null)
             ? Carbon::parse($filter['dari'])->startOfDay()
-            : $sampai->copy()->subDays(6);
+            : $sampai->copy()->startOfMonth();
 
         if ($dari->gt($sampai)) {
             [$dari, $sampai] = [$sampai, $dari];
@@ -34,7 +34,7 @@ class Rekap
     {
         $tanda = $angka < 0 ? '-' : '';
 
-        return $tanda . 'Rp ' . number_format(abs($angka), 0, ',', '.');
+        return $tanda.'Rp '.number_format(abs($angka), 0, ',', '.');
     }
 
     private static function penjualan(Carbon $dari, Carbon $sampai): Builder

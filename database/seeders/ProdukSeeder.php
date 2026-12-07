@@ -10,7 +10,7 @@ class ProdukSeeder extends Seeder
     public function run(): void
     {
         // Ganti dengan varian rasa asli Sticky Milk bila perlu. Harga hanya contoh.
-        $varian = ['Original', 'Cokelat', 'Taro', 'Matcha', 'Stroberi'];
+        $varian = ['Original', 'Cokelat', 'Taro', 'Matcha', 'Mangga', 'Stroberi'];
 
         $hargaPerUkuran = [
             'Small' => 8000,
