@@ -11,16 +11,85 @@
     class="min-h-screen bg-es pb-32 font-sans text-tinta antialiased"
     x-data="kasir(@js($menu), @js($hariIni), '{{ route('kasir.store') }}')"
 >
+    {{-- Overlay --}}
+    <div
+        x-show="sidebarTerbuka"
+        x-cloak
+        x-on:click="sidebarTerbuka = false"
+        x-transition:enter="transition-opacity duration-200"
+        x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100"
+        x-transition:leave="transition-opacity duration-200"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
+        class="fixed inset-0 z-20 bg-tinta/40"
+        aria-hidden="true"
+    ></div>
+
+    {{-- Sidebar --}}
+    <aside
+        x-show="sidebarTerbuka"
+        x-cloak
+        x-transition:enter="transition-transform duration-200"
+        x-transition:enter-start="-translate-x-full"
+        x-transition:enter-end="translate-x-0"
+        x-transition:leave="transition-transform duration-200"
+        x-transition:leave-start="translate-x-0"
+        x-transition:leave-end="-translate-x-full"
+        class="fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-white shadow-xl"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu admin"
+    >
+        <div class="flex items-center justify-between border-b border-tinta/10 px-4 py-4">
+            <span class="font-display text-base font-bold">Menu</span>
+            <button
+                type="button"
+                x-on:click="sidebarTerbuka = false"
+                aria-label="Tutup menu"
+                class="grid h-8 w-8 place-items-center rounded-lg text-tinta/60 hover:bg-es hover:text-tinta"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5" aria-hidden="true">
+                    <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto px-3 py-4">
+            <ul>
+                <li>
+                    <a href="/admin" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-tinta hover:bg-es">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5 shrink-0 text-tinta/50" aria-hidden="true">
+                            <path fill-rule="evenodd" d="M4.25 2A2.25 2.25 0 0 0 2 4.25v2.5A2.25 2.25 0 0 0 4.25 9h2.5A2.25 2.25 0 0 0 9 6.75v-2.5A2.25 2.25 0 0 0 6.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 2 13.25v2.5A2.25 2.25 0 0 0 4.25 18h2.5A2.25 2.25 0 0 0 9 15.75v-2.5A2.25 2.25 0 0 0 6.75 11h-2.5Zm9-9A2.25 2.25 0 0 0 11 4.25v2.5A2.25 2.25 0 0 0 13.25 9h2.5A2.25 2.25 0 0 0 18 6.75v-2.5A2.25 2.25 0 0 0 15.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 11 13.25v2.5A2.25 2.25 0 0 0 13.25 18h2.5A2.25 2.25 0 0 0 18 15.75v-2.5A2.25 2.25 0 0 0 15.75 11h-2.5Z" clip-rule="evenodd"/>
+                        </svg>
+                        Halaman Admin
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
     <header class="mx-auto flex max-w-5xl items-end justify-between gap-4 px-4 pt-5 pb-4">
-        <div>
-            <h1 class="font-display text-3xl font-extrabold tracking-tight">Sticky Milk</h1>
-            <p class="text-sm text-tinta/70">Kasir</p>
+        <div class="flex items-end gap-3">
+            <button
+                type="button"
+                x-on:click="sidebarTerbuka = true"
+                aria-label="Buka menu"
+                class="mb-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl text-tinta hover:bg-tinta/10"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5" aria-hidden="true">
+                    <path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Zm0 5.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"/>
+                </svg>
+            </button>
+            <div>
+                <h1 class="font-display text-3xl font-extrabold tracking-tight">Sticky Milk</h1>
+                <p class="text-sm text-tinta/70">Kasir</p>
+            </div>
         </div>
         <div class="text-right">
             <p class="text-sm text-tinta/70">Hari ini</p>
             <p class="font-display text-lg font-bold tabular-nums"
                x-text="hariIni.cup + ' cup, ' + rupiah(hariIni.omzet)"></p>
-            <a href="/admin" class="text-sm underline underline-offset-2">Buka admin</a>
         </div>
     </header>
 

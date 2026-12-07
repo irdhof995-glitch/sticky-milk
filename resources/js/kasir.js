@@ -7,6 +7,7 @@ export default function kasir(menu, hariIni, urlSimpan) {
         memproses: false,
         galat: '',
         nota: null,
+        sidebarTerbuka: false,
 
         get daftar() {
             return Object.values(this.keranjang);
