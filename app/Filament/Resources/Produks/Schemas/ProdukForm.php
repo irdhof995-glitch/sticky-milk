@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Produks\Schemas;
 
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Schemas\Schema;
@@ -40,6 +41,16 @@ class ProdukForm
                     ->numeric()
                     ->minValue(0)
                     ->prefix('Rp'),
+
+                FileUpload::make('gambar')
+                    ->label('Gambar produk')
+                    ->image()
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                    ->disk('public')
+                    ->directory('produk')
+                    ->visibility('public')
+                    ->maxSize(2048)
+                    ->preventFilePathTampering(),
             ]);
     }
 }

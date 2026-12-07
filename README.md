@@ -8,9 +8,9 @@ Pencatatan penjualan dan pengeluaran sebelumnya dilakukan manual, sehingga pemil
 
 ## Fitur
 
-- **Kasir** (`/kasir`): pilih rasa dan ukuran cup, atur jumlah, tekan Bayar. Nomor nota dibuat otomatis dan harga dihitung di server.
+- **Kasir** (`/kasir`): pilih rasa dan ukuran cup, lihat gambar produk, atur jumlah, tekan Bayar. Nomor nota dibuat otomatis dan harga dihitung di server.
 - **Riwayat Penjualan**: daftar penjualan dengan pencarian nomor nota, filter tanggal, rasa, dan ukuran.
-- **Master Data**: kelola produk (rasa, ukuran, harga) dan pengeluaran.
+- **Master Data**: kelola produk (rasa, ukuran, harga, dan gambar) dan pengeluaran.
 - **Rekap**: laba kotor, biaya operasional, laba bersih, hari paling ramai, omzet per hari, cup per ukuran, dan rasa terlaris, dengan filter tanggal.
 
 ## Teknologi
@@ -38,6 +38,7 @@ Pastikan `.env` berisi `APP_NAME="Sticky Milk"` dan `DB_CONNECTION=sqlite`, lalu
 
 ```bash
 php artisan migrate --seed
+php artisan storage:link
 npm run build
 php artisan serve
 ```

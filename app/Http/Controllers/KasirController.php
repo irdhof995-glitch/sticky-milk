@@ -7,6 +7,7 @@ use App\Models\Produk;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class KasirController extends Controller
@@ -41,6 +42,9 @@ class KasirController extends Controller
                             'id' => $produk->id,
                             'ukuran' => $produk->ukuran_cup,
                             'harga' => $produk->harga,
+                            'gambar' => $produk->gambar
+                                ? Storage::disk('public')->url($produk->gambar)
+                                : null,
                         ])
                         ->values(),
                 ];
