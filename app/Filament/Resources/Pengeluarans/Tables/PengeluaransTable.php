@@ -8,7 +8,13 @@ use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Forms\Components\DatePicker;
+<<<<<<< HEAD
 use Filament\Forms\Components\TextInput;
+=======
+use Filament\Support\Enums\FontWeight;
+use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Stack;
+>>>>>>> origin/main
 use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
@@ -21,17 +27,31 @@ class PengeluaransTable
     {
         return $table
             ->columns([
-                TextColumn::make('tanggal')
-                    ->date('d M Y')
-                    ->sortable(),
-                TextColumn::make('nama_biaya')
-                    ->label('Nama biaya')
-                    ->searchable(),
-                TextColumn::make('nominal')
-                    ->money('IDR', locale: 'id')
-                    ->sortable()
-                    ->summarize(Sum::make()->label('Total')->money('IDR', locale: 'id')),
+                Split::make([
+                    Stack::make([
+                        TextColumn::make('nama_biaya')
+                            ->label('Nama biaya')
+                            ->weight(FontWeight::Bold)
+                            ->searchable(),
+                        TextColumn::make('tanggal')
+                            ->label('Tanggal')
+                            ->date('d M Y')
+                            ->sortable()
+                            ->color('gray'),
+                    ]),
+                    TextColumn::make('nominal')
+                        ->money('IDR', locale: 'id')
+                        ->weight(FontWeight::Bold)
+                        ->sortable()
+                        ->grow(false)
+                        ->summarize(Sum::make()->label('Total')->money('IDR', locale: 'id')),
+                ]),
             ])
+            ->contentGrid([
+                'default' => 1,
+                'md' => 2,
+            ])
+            ->stackedOnMobile()
             ->filters([
                 Filter::make('tanggal')
                     ->schema([
