@@ -10,6 +10,7 @@
 <body
     class="min-h-screen bg-es pb-32 font-sans text-tinta antialiased"
     x-data="kasir(@js($menu), @js($hariIni), '{{ route('kasir.store') }}')"
+    x-on:keydown.escape.window="sidebarTerbuka = false"
 >
     {{-- Overlay --}}
     <div
@@ -36,33 +37,27 @@
         x-transition:leave="transition-transform duration-200"
         x-transition:leave-start="translate-x-0"
         x-transition:leave-end="-translate-x-full"
-        class="fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-white shadow-xl"
+        class="fixed inset-y-0 left-0 z-30 flex w-72 flex-col bg-white shadow-xl"
         role="dialog"
         aria-modal="true"
-        aria-label="Menu admin"
+        aria-label="Menu navigasi"
     >
-        <div class="flex items-center justify-between border-b border-tinta/10 px-4 py-4">
-            <span class="font-display text-base font-bold">Menu</span>
-            <button
-                type="button"
-                x-on:click="sidebarTerbuka = false"
-                aria-label="Tutup menu"
-                class="grid h-8 w-8 place-items-center rounded-lg text-tinta/60 hover:bg-es hover:text-tinta"
-            >
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5" aria-hidden="true">
-                    <path d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"/>
-                </svg>
-            </button>
+        {{-- Brand --}}
+        <div class="px-6 pt-6 pb-4">
+            <span class="font-display text-xl font-bold text-tinta">Sticky Milk</span>
         </div>
 
-        <nav class="flex-1 overflow-y-auto px-3 py-4">
-            <ul>
+        {{-- Nav --}}
+        <nav class="flex-1 overflow-y-auto px-3 pb-4">
+            <ul class="space-y-0.5">
                 <li>
-                    <a href="/admin" class="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-tinta hover:bg-es">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5 shrink-0 text-tinta/50" aria-hidden="true">
-                            <path fill-rule="evenodd" d="M4.25 2A2.25 2.25 0 0 0 2 4.25v2.5A2.25 2.25 0 0 0 4.25 9h2.5A2.25 2.25 0 0 0 9 6.75v-2.5A2.25 2.25 0 0 0 6.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 2 13.25v2.5A2.25 2.25 0 0 0 4.25 18h2.5A2.25 2.25 0 0 0 9 15.75v-2.5A2.25 2.25 0 0 0 6.75 11h-2.5Zm9-9A2.25 2.25 0 0 0 11 4.25v2.5A2.25 2.25 0 0 0 13.25 9h2.5A2.25 2.25 0 0 0 18 6.75v-2.5A2.25 2.25 0 0 0 15.75 2h-2.5Zm0 9A2.25 2.25 0 0 0 11 13.25v2.5A2.25 2.25 0 0 0 13.25 18h2.5A2.25 2.25 0 0 0 18 15.75v-2.5A2.25 2.25 0 0 0 15.75 11h-2.5Z" clip-rule="evenodd"/>
+                    <a href="/admin"
+                       class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-tinta/70 hover:bg-slate-100 hover:text-tinta"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 shrink-0" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"/>
                         </svg>
-                        Halaman Admin
+                        Buka admin
                     </a>
                 </li>
             </ul>
@@ -75,7 +70,7 @@
                 type="button"
                 x-on:click="sidebarTerbuka = true"
                 aria-label="Buka menu"
-                class="mb-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-xl text-tinta hover:bg-tinta/10"
+                class="mb-1 grid h-9 w-9 shrink-0 place-items-center rounded-xl text-tinta hover:bg-tinta/10"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-5 w-5" aria-hidden="true">
                     <path fill-rule="evenodd" d="M2 4.75A.75.75 0 0 1 2.75 4h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 4.75ZM2 10a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75A.75.75 0 0 1 2 10Zm0 5.25a.75.75 0 0 1 .75-.75h14.5a.75.75 0 0 1 0 1.5H2.75a.75.75 0 0 1-.75-.75Z" clip-rule="evenodd"/>
