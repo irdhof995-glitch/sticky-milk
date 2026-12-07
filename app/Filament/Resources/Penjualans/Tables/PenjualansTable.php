@@ -3,10 +3,14 @@
 namespace App\Filament\Resources\Penjualans\Tables;
 
 use App\Models\Produk;
+use Carbon\Carbon;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Forms\Components\DatePicker;
+use Filament\Support\Enums\FontWeight;
+use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\Summarizers\Sum;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\Filter;
@@ -21,38 +25,41 @@ class PenjualansTable
     {
         return $table
             ->columns([
-                TextColumn::make('tanggal')
-                    ->date('d M Y')
-                    ->sortable(),
-                TextColumn::make('created_at')
-                    ->label('Jam')
-                    ->time('H:i')
-                    ->sortable(),
-                TextColumn::make('no_nota')
-                    ->label('Nota')
-                    ->searchable()
-                    ->sortable(),
-                TextColumn::make('produk.varian_rasa')
-                    ->label('Rasa')
-                    ->searchable(),
-                TextColumn::make('produk.ukuran_cup')
-                    ->label('Ukuran')
-                    ->badge()
-                    ->color(fn (?string $state) => match ($state) {
-                        'Medium' => 'info',
-                        'Jumbo' => 'primary',
-                        default => 'gray',
-                    }),
-                TextColumn::make('jumlah_cup')
-                    ->label('Cup')
-                    ->numeric()
-                    ->summarize(Sum::make()->label('Total cup')),
-                TextColumn::make('total_harga')
-                    ->label('Total')
-                    ->money('IDR', locale: 'id')
-                    ->sortable()
-                    ->summarize(Sum::make()->label('Omzet')->money('IDR', locale: 'id')),
+                Split::make([
+                    Stack::make([
+                        TextColumn::make('produk.varian_rasa')
+                            ->label('Rasa')
+                            ->weight(FontWeight::Bold)
+                            ->searchable(),
+                        TextColumn::make('produk.ukuran_cup')
+                            ->label('Ukuran')
+                            ->badge()
+                            ->color(fn (?string $state) => match ($state) {
+                                'Medium' => 'info',
+                                'Jumbo' => 'primary',
+                                default => 'gray',
+                            })
+                            ->description(fn ($record): string => implode(' · ', array_filter([
+                                $record->jumlah_cup . ' cup',
+                                Carbon::parse($record->tanggal)->translatedFormat('d M Y'),
+                                Carbon::parse($record->created_at)->format('H:i'),
+                                $record->no_nota,
+                            ]))),
+                    ]),
+                    TextColumn::make('total_harga')
+                        ->label('Total')
+                        ->money('IDR', locale: 'id')
+                        ->weight(FontWeight::Bold)
+                        ->grow(false)
+                        ->summarize(Sum::make()->label('Omzet')->money('IDR', locale: 'id')),
+                ]),
             ])
+            ->contentGrid([
+                'default' => 1,
+                'md' => 2,
+                'xl' => 3,
+            ])
+            ->stackedOnMobile()
             ->filters([
                 Filter::make('tanggal')
                     ->schema([

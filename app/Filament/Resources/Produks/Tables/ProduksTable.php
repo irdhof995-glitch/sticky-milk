@@ -5,6 +5,9 @@ namespace App\Filament\Resources\Produks\Tables;
 use App\Models\Produk;
 use Filament\Actions\DeleteAction;
 use Filament\Actions\EditAction;
+use Filament\Support\Enums\FontWeight;
+use Filament\Tables\Columns\Layout\Split;
+use Filament\Tables\Columns\Layout\Stack;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
@@ -15,24 +18,37 @@ class ProduksTable
     {
         return $table
             ->columns([
-                TextColumn::make('varian_rasa')
-                    ->label('Varian rasa')
-                    ->searchable()
-                    ->sortable(),
-                TextColumn::make('ukuran_cup')
-                    ->label('Ukuran')
-                    ->badge()
-                    ->color(fn (string $state) => match ($state) {
-                        'Small' => 'gray',
-                        'Medium' => 'info',
-                        'Jumbo' => 'primary',
-                        default => 'gray',
-                    })
-                    ->sortable(),
-                TextColumn::make('harga')
-                    ->money('IDR', locale: 'id')
-                    ->sortable(),
+                Split::make([
+                    Stack::make([
+                        TextColumn::make('varian_rasa')
+                            ->label('Varian rasa')
+                            ->weight(FontWeight::Bold)
+                            ->searchable()
+                            ->sortable(),
+                        TextColumn::make('ukuran_cup')
+                            ->label('Ukuran')
+                            ->badge()
+                            ->color(fn (string $state) => match ($state) {
+                                'Small' => 'gray',
+                                'Medium' => 'info',
+                                'Jumbo' => 'primary',
+                                default => 'gray',
+                            })
+                            ->sortable(),
+                    ]),
+                    TextColumn::make('harga')
+                        ->money('IDR', locale: 'id')
+                        ->weight(FontWeight::Bold)
+                        ->sortable()
+                        ->grow(false),
+                ]),
             ])
+            ->contentGrid([
+                'default' => 1,
+                'md' => 2,
+                'xl' => 3,
+            ])
+            ->stackedOnMobile()
             ->filters([
                 SelectFilter::make('ukuran_cup')
                     ->label('Ukuran')
