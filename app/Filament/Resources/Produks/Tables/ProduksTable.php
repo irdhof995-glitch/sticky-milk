@@ -25,7 +25,7 @@ class ProduksTable
             ->columns([
                 ImageColumn::make('gambar')
                     ->label('Gambar')
-                    ->disk('public')
+                    ->disk(config('filesystems.default'))
                     ->visibility('public')
                     ->imageSize(64)
                     ->square()
@@ -98,7 +98,7 @@ class ProduksTable
                         FileUpload::make('gambar')
                             ->label('Gambar produk')
                             ->image()
-                            ->disk('public')
+                            ->disk(config('filesystems.default'))
                             ->visibility('public'),
                         TextInput::make('varian_rasa')
                             ->label('Varian rasa'),

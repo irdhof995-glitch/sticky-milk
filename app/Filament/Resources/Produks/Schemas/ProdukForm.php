@@ -46,7 +46,7 @@ class ProdukForm
                     ->label('Gambar produk')
                     ->image()
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
-                    ->disk('public')
+                    ->disk(config('filesystems.default'))
                     ->directory('produk')
                     ->visibility('public')
                     ->maxSize(2048)
