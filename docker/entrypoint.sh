@@ -19,4 +19,6 @@ fi
 php artisan storage:link || true
 php artisan optimize
 
+chown -R www-data:www-data storage bootstrap/cache
+
 exec apache2-foreground
