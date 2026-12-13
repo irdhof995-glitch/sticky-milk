@@ -8,8 +8,8 @@ COPY public ./public
 COPY vite.config.* ./
 RUN npm run build
 
-# Stage 2: PHP 8.3 + Apache
-FROM php:8.3-apache
+# Stage 2: PHP 8.4 + Apache
+FROM php:8.4-apache
 
 # Install dependensi sistem & ekstensi PHP untuk Laravel 13 + Filament 5 + PostgreSQL
 RUN apt-get update && apt-get install -y \
