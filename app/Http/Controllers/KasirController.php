@@ -6,6 +6,7 @@ use App\Models\Penjualan;
 use App\Models\Produk;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
@@ -27,7 +28,7 @@ class KasirController extends Controller
 
     public function index(): View
     {
-        $menu = Produk::orderBy('varian_rasa')->get()
+        $menu = Cache::remember('kasir_menu_produk', now()->addMinutes(30), fn () => Produk::orderBy('varian_rasa')->get())
             ->groupBy('varian_rasa')
             ->values()
             ->map(function ($kelompok, $indeks) {
